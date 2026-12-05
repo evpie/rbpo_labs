@@ -1,11 +1,13 @@
 package com.example.lab2.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
+@Table(name = "software_product")
 public class SoftwareProduct {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -55,4 +55,14 @@ public class ProductReleaseController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    @PostMapping("/{id}/publish")
+    public ResponseEntity<ProductRelease> publish(@PathVariable Long id) {
+        return ResponseEntity.ok(service.publishRelease(id));
+    }
+
+    @PostMapping("/with-checks")
+    public ResponseEntity<ProductRelease> createWithChecks(@RequestBody ProductRelease release) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createReleaseWithChecks(release));
+    }
 }

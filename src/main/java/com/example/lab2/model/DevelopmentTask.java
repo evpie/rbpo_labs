@@ -3,6 +3,7 @@ package com.example.lab2.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "development_task")
 public class DevelopmentTask {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -10,7 +11,7 @@ public class DevelopmentTask {
 
     // Связь с продуктом
     @ManyToOne
-    @JoinColumn(name = "product_id")
+    @JoinColumn(name = "product_id", nullable = false)
     private SoftwareProduct product;
 
     // Связь с юзером (исполнителем)

@@ -3,6 +3,7 @@ package com.example.lab2.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "release_check")
 public class ReleaseCheck {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -10,11 +11,12 @@ public class ReleaseCheck {
 
     // Связь с релизом
     @ManyToOne
-    @JoinColumn(name = "release_id")
+    @JoinColumn(name = "release_id", nullable = false)
     private ProductRelease release;
 
     private String checkName;
-    private boolean isMandatory;
+    @Column(name = "is_mandatory")
+    private Boolean isMandatory;
     private String result;
 
     public ReleaseCheck() {}
@@ -28,8 +30,9 @@ public class ReleaseCheck {
     public String getCheckName() { return checkName; }
     public void setCheckName(String checkName) { this.checkName = checkName; }
 
-    public boolean isMandatory() { return isMandatory; }
-    public void setMandatory(boolean mandatory) { isMandatory = mandatory; }
+    public Boolean getMandatory() { return isMandatory; }
+    public Boolean isMandatory() { return isMandatory; }
+    public void setMandatory(Boolean mandatory) { isMandatory = mandatory; }
 
     public String getResult() { return result; }
     public void setResult(String result) { this.result = result; }

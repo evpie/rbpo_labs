@@ -3,20 +3,25 @@ package com.example.lab2.service;
 import com.example.lab2.model.User;
 import com.example.lab2.repository.DevelopmentTaskRepository;
 import com.example.lab2.repository.UserRepository;
+import com.example.lab2.repository.SoftwareProductRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@Transactional
 public class UserService {
 
     private final UserRepository userRepository;
     private final DevelopmentTaskRepository taskRepository;
+    private final SoftwareProductRepository productRepository;
 
-    public UserService(UserRepository userRepository, DevelopmentTaskRepository taskRepository) {
+    public UserService(UserRepository userRepository, DevelopmentTaskRepository taskRepository, SoftwareProductRepository productRepository) {
         this.userRepository = userRepository;
         this.taskRepository = taskRepository;
+        this.productRepository = productRepository;
     }
 
     public List<User> findAll() {
@@ -42,7 +47,7 @@ public class UserService {
 
     public boolean delete(Long id) {
         return userRepository.findById(id).map(user -> {
-            userRepository.delete(user);
+            fireUser(id);
             return true;
         }).orElse(false);
     }
@@ -52,13 +57,17 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
 
         // Отвязываем его от всех задач
-        taskRepository.findAll().stream()
-                .filter(task -> user.equals(task.getAssignee()))
+        taskRepository.findByAssignee_Id(userId).stream()
                 .forEach(task -> {
                     task.setAssignee(null); // Убираем исполнителя
+                    if ("IN_PROGRESS".equals(task.getStatus())) task.setStatus("TODO");
                     taskRepository.save(task); // Сохраняем обновленную задачу
                 });
 
+        productRepository.findByResponsibleUserId(userId).forEach(product -> {
+            product.setResponsibleUserId(null);
+            productRepository.save(product);
+        });
         userRepository.delete(user);
     }
 }

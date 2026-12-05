@@ -55,4 +55,14 @@ public class DevelopmentTaskController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    @PostMapping("/{id}/assign/{userId}")
+    public ResponseEntity<DevelopmentTask> assign(@PathVariable Long id, @PathVariable Long userId) {
+        return ResponseEntity.ok(service.assignTask(id, userId));
+    }
+
+    @PostMapping("/{id}/start")
+    public ResponseEntity<DevelopmentTask> start(@PathVariable Long id) {
+        return ResponseEntity.ok(service.startTask(id));
+    }
 }

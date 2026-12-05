@@ -55,4 +55,10 @@ public class UserController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    @DeleteMapping("/{id}/fire")
+    public ResponseEntity<Void> fire(@PathVariable Long id) {
+        userService.fireUser(id);
+        return ResponseEntity.noContent().build();
+    }
 }
